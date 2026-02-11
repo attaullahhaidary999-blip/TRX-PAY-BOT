@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ps">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninja TON Clone</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0a0f1d;
+            --card-bg: #131b2e;
+            --border-color: #1e293b;
+            --accent-blue: #007aff;
+            --text-main: #ffffff;
+            --text-secondary: #94a3b8;
+            --error-red: #ef4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 15px;
+            padding-bottom: 80px; /* د bottom nav لپاره ځای */
+            direction: ltr;
+        }
+
+        /* Promo Code Section */
+        .promo-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .promo-input {
+            width: 100%;
+            background: #0f172a;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 10px;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        /* Error Alert */
+        .alert-box {
+            background: #1e293b;
+            border-left: 5px solid var(--error-red);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .alert-icon {
+            background: var(--error-red);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        /* Tasks Section */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .task-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .task-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .task-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-blue);
+        }
+
+        .reward-text {
+            color: var(--accent-blue);
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .game-tag {
+            background: #1e293b;
+            color: var(--accent-blue);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-completed { background: #334155; color: #94a3b8; }
+        .btn-action { background: var(--accent-blue); color: white; }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #0f172a;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+.nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .nav-item.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Promo Section -->
+    <div class="promo-section">
+        <input type="text" class="promo-input" placeholder="Enter promo code">
+    </div>
+
+    <!-- Alert Box -->
+    <div class="alert-box">
+        <div class="alert-icon">!</div>
+        <div>
+            <div style="font-weight: bold;">Failed Check!</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">You are not member in this channel!</div>
+        </div>
+        <div style="position: absolute; right: 10px; top: 10px; color: var(--text-secondary);">×</div>
+    </div>
+
+    <!-- Social Tasks -->
+    <div class="section-header">
+        <i class="fas fa-users"></i> Social Tasks
+    </div>
+
+    <!-- Task Card 1 -->
+    <div class="task-card">
+        <div class="task-info">
+            <img src="https://img.freepik.com/premium-vector/ninja-logo-design_788224-2.jpg" class="task-logo">
+            <div>
+                <div>CATTE...</div>
+                <div class="reward-text"><i class="fab fa-ethereum"></i> 0.0005 TON</div>
+                <span class="game-tag">+2 GAME</span>
+            </div>
+        </div>
+        <button class="btn btn-completed">COMPLETED</button>
+    </div>
+
+    <!-- Task Card 2 -->
+    <div class="task-card">
+        <div class="task-info">
+            <img src="https://img.freepik.com/premium-vector/ninja-logo-design_788224-2.jpg" class="task-logo">
+            <div>
+                <div>AKAZA EA...</div>
+                <div class="reward-text"><i class="fab fa-ethereum"></i> 0.0005 TON</div>
+                <span class="game-tag">+2 GAME</span>
+            </div>
+        </div>
+        <button class="btn btn-action" onclick="tgAlert()">Try Again</button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-coins"></i>
+            <span>Earnings</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-dice"></i>
+            <span>Dice</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-flag"></i>
+            <span>Quests</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-user-group"></i>
+            <span>Referrals</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-wallet"></i>
+            <span>Withdraw</span>
+        </a>
+    </nav>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.setHeaderColor('#0a0f1d');
+
+        function tgAlert() {
+            tg.showAlert("تاسو باید لومړی په چینل کې عضو شئ!");
+            tg.HapticFeedback.notificationOccurred('error');
+        }
+    </script>
+</body>
+</html>
